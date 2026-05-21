@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이연수 — CV & Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --h1:#5AB4E8; --h2:#2A8FD4; --h3:#1A6099; --h4:#0D3A5C;
+  --bg:#0A0E17; --bg2:#0F1520; --bg3:#141C2B; --bg4:#1A2438;
+  --tw:#F0F6FF; --tg:#7A9BB8; --td:#3A5270; --brd:#1E3048;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tw);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,14,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--brd);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.nav-name{font-size:16px;font-weight:800;color:var(--tw);}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{font-size:13px;font-weight:600;color:var(--tg);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--h1);}
+
+#hero{min-height:100vh;display:flex;align-items:center;background:radial-gradient(ellipse at 70% 50%,rgba(42,143,212,.12) 0%,transparent 60%),linear-gradient(160deg,#0A0E17 0%,#0C1422 100%);padding:80px 24px 60px;position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(42,143,212,.07) 0%,transparent 50%);pointer-events:none;}
+.hero-inner{max-width:900px;margin:0 auto;width:100%;}
+.hero-kw{font-size:12px;font-weight:700;color:var(--h2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px;}
+.hero-title{font-size:clamp(32px,5.2vw,54px);font-weight:900;line-height:1.2;color:var(--tw);margin-bottom:8px;}
+.hero-title .point{color:var(--h1);}
+.hero-sub{font-size:clamp(15px,2vw,18px);color:var(--tg);margin-bottom:48px;font-weight:400;}
+.ic-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;justify-content:flex-start;}
+.ic{background:var(--bg3);border:1px solid var(--brd);border-radius:14px;padding:18px 22px;width:calc(25% - 11px);min-width:140px;flex:0 0 auto;position:relative;overflow:hidden;box-sizing:border-box;}
+.ic::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--h2),var(--h1));}
+.ic-num{font-size:32px;font-weight:900;color:var(--h1);line-height:1;margin-bottom:4px;}
+.ic-lbl{font-size:12px;color:var(--tg);font-weight:500;line-height:1.5;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-pri{background:var(--h2);color:#fff;font-size:15px;font-weight:700;padding:14px 28px;border-radius:8px;border:none;cursor:pointer;transition:background .2s;font-family:inherit;}
+.btn-pri:hover{background:var(--h1);}
+
+section{padding:80px 24px;}
+section:nth-child(even){background:var(--bg2);}
+.container{max-width:900px;margin:0 auto;}
+.sec-kw{font-size:11px;font-weight:700;color:var(--h2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;}
+.sec-title{font-size:clamp(26px,4vw,38px);font-weight:900;color:var(--tw);margin-bottom:40px;line-height:1.25;}
+.sec-title span{color:var(--h1);}
+
+.career-card{background:var(--bg3);border:1px solid var(--brd);border-radius:16px;padding:32px;margin-bottom:20px;}
+.career-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:8px;}
+.career-co{font-size:22px;font-weight:900;color:var(--h1);}
+.career-period{background:rgba(42,143,212,.15);border:1px solid var(--h3);color:var(--h2);font-size:13px;font-weight:700;padding:4px 14px;border-radius:20px;}
+.career-role{font-size:15px;color:var(--tg);font-weight:500;margin-bottom:24px;}
+.career-sub{font-size:12px;font-weight:700;color:var(--h2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;}
+.bl{list-style:none;margin-bottom:20px;}
+.bl li{display:flex;gap:10px;margin-bottom:8px;font-size:15px;color:#C0D4E8;line-height:1.6;}
+.bl li::before{content:"▸";color:var(--h2);flex-shrink:0;margin-top:2px;font-size:13px;}
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:4px;}
+.pj{background:var(--bg4);border-radius:10px;padding:14px 16px;border-left:3px solid var(--h2);}
+.pj-name{font-size:14px;font-weight:700;color:var(--tw);margin-bottom:4px;}
+.pj-desc{font-size:13px;color:var(--tg);line-height:1.5;}
+.prev-card{background:var(--bg4);border-radius:10px;padding:14px 18px;border-left:3px solid var(--h3);margin-top:20px;font-size:14px;color:var(--tg);}
+.prev-card strong{color:var(--h2);}
+
+.case-card{background:var(--bg3);border:1px solid var(--brd);border-radius:16px;padding:28px 32px;margin-bottom:20px;border-left:4px solid var(--h2);}
+.case-card:nth-child(1){border-left-color:var(--h1);}
+.case-card:nth-child(2){border-left-color:var(--h2);}
+.case-card:nth-child(3){border-left-color:var(--h2);}
+.case-card:nth-child(4){border-left-color:var(--h3);}
+.case-card:nth-child(5){border-left-color:var(--h3);}
+.case-card:nth-child(6){border-left-color:var(--h3);}
+.case-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.case-num{font-size:12px;font-weight:800;padding:4px 12px;border-radius:6px;color:#fff;flex-shrink:0;}
+.case-card:nth-child(1) .case-num{background:var(--h1);color:var(--bg);}
+.case-card:nth-child(2) .case-num,.case-card:nth-child(3) .case-num{background:var(--h2);}
+.case-card:nth-child(4) .case-num,.case-card:nth-child(5) .case-num,.case-card:nth-child(6) .case-num{background:var(--h3);}
+.case-title{font-size:18px;font-weight:800;color:var(--tw);flex:1;}
+.case-tag{font-size:12px;font-weight:700;background:rgba(42,143,212,.15);border:1px solid var(--h3);color:var(--h2);padding:3px 10px;border-radius:20px;}
+.flow-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;}
+.flow-lbl{font-size:10px;font-weight:800;color:var(--td);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+.flow-box{background:var(--bg4);border:1px solid var(--brd);border-radius:8px;padding:10px 8px;font-size:13px;color:#B8CCE0;line-height:1.4;text-align:center;}
+.flow-box.res{font-weight:800;background:var(--h2);border-color:var(--h2);color:#fff!important;}
+.case-divider{border:none;border-top:1px solid var(--brd);margin:16px 0;}
+.case-bl{list-style:none;margin-bottom:14px;}
+.case-bl li{display:flex;gap:10px;margin-bottom:8px;font-size:14px;color:#C0D4E8;line-height:1.6;}
+.case-bl li::before{content:"▸";font-size:12px;flex-shrink:0;margin-top:3px;color:var(--h2);}
+.res-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:800;background:var(--h2);color:#fff;}
+
+.skill-clusters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.skill-cluster{background:var(--bg3);border:1px solid var(--brd);border-radius:14px;padding:22px;}
+.sc-name{font-size:13px;font-weight:800;color:var(--h1);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;}
+.sc-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.sc-tag{background:var(--bg4);border:1px solid var(--brd);border-radius:6px;padding:4px 10px;font-size:13px;color:var(--tg);font-weight:500;}
+.sc-tag.hi{background:rgba(42,143,212,.2);border-color:var(--h3);color:var(--h1);font-weight:700;}
+
+.tl-wrap{position:relative;padding-left:32px;}
+.tl-wrap::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--h1),var(--h3),var(--brd));}
+.tl-item{position:relative;margin-bottom:28px;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-dot{position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;border:2px solid var(--bg2);}
+.tl-item:nth-child(1) .tl-dot{background:var(--h1);box-shadow:0 0 10px rgba(90,180,232,.5);}
+.tl-item:nth-child(2) .tl-dot,.tl-item:nth-child(3) .tl-dot{background:var(--h2);}
+.tl-item:nth-child(4) .tl-dot{background:var(--h3);}
+.tl-item:nth-child(5) .tl-dot,.tl-item:nth-child(6) .tl-dot{background:var(--brd);}
+.tl-period{font-size:12px;color:var(--td);font-weight:700;margin-bottom:2px;}
+.tl-name{font-size:16px;font-weight:800;color:var(--tw);margin-bottom:3px;}
+.tl-detail{font-size:14px;color:var(--tg);line-height:1.5;}
+
+/* 에피소드 — 2×2 고정 그리드 */
+.ep-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;}
+@media(max-width:640px){.ep-grid{grid-template-columns:1fr;}}
+.ep-card{background:var(--bg3);border:1px solid var(--brd);border-radius:14px;padding:28px 28px 26px;min-height:220px;display:flex;flex-direction:column;}
+.ep-tag{display:inline-block;font-size:12px;font-weight:800;padding:4px 12px;border-radius:6px;margin-bottom:16px;align-self:flex-start;}
+.ep-card:nth-child(1) .ep-tag{background:var(--h1);color:var(--bg);}
+.ep-card:nth-child(2) .ep-tag{background:var(--h2);color:#fff;}
+.ep-card:nth-child(3) .ep-tag{background:var(--h3);color:#fff;}
+.ep-card:nth-child(4) .ep-tag{background:var(--h3);color:#fff;}
+.ep-title{font-size:17px;font-weight:800;color:var(--tw);margin-bottom:12px;}
+.ep-txt{font-size:14px;color:var(--tg);line-height:1.75;flex:1;}
+
+.collab-card{background:var(--bg3);border:1px solid var(--brd);border-radius:16px;padding:32px;}
+.ckw-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.ckw{font-size:13px;font-weight:700;padding:5px 14px;border-radius:20px;color:#fff;}
+.ckw:nth-child(1){background:var(--h1);color:var(--bg);}
+.ckw:nth-child(2),.ckw:nth-child(3){background:var(--h2);}
+.ckw:nth-child(4){background:var(--h3);}
+.collab-txt{font-size:15px;color:#C0D4E8;line-height:1.8;}
+.collab-txt strong{color:var(--h1);font-weight:800;}
+.result-row{display:inline-flex;align-items:center;gap:8px;background:var(--h1);color:var(--bg);font-size:14px;font-weight:800;padding:8px 20px;border-radius:8px;margin-top:20px;}
+
+.edu-cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.edu-card,.cert-card{background:var(--bg3);border:1px solid var(--brd);border-radius:14px;padding:24px;}
+.edu-row{padding:12px 0;border-bottom:1px solid var(--brd);}
+.edu-row:last-child{border:none;padding-bottom:0;}
+.edu-sch{font-size:16px;font-weight:800;color:var(--tw);}
+.edu-dept{font-size:13px;color:var(--tg);margin-top:2px;}
+.edu-meta{display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
+.edu-period{font-size:12px;color:var(--td);}
+.edu-gpa{font-size:14px;font-weight:800;color:var(--h1);}
+/* 자격증 */
+.cert-list{list-style:none;padding:0;margin:0;}
+.cert-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--brd);}
+.cert-item:last-child{border:none;padding-bottom:0;}
+.cert-bar{width:3px;height:16px;border-radius:2px;background:var(--h2);flex-shrink:0;}
+.cert-name{font-size:14px;color:var(--tw);font-weight:500;}
+.cert-date{font-size:12px;color:var(--td);white-space:nowrap;text-align:right;}
+
+.award-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.award-card{background:var(--bg3);border:1px solid var(--brd);border-radius:12px;padding:18px 20px;border-top:3px solid;}
+.award-card:nth-child(1){border-top-color:var(--h1);}
+.award-card:nth-child(2){border-top-color:var(--h2);}
+.award-card:nth-child(3),.award-card:nth-child(4){border-top-color:var(--h3);}
+.award-lbl{font-size:12px;color:var(--tg);margin-bottom:4px;}
+.award-val{font-size:15px;font-weight:800;color:var(--tw);}
+
+footer{background:var(--bg2);border-top:1px solid var(--brd);padding:40px 24px;text-align:center;}
+.footer-name{font-size:22px;font-weight:900;color:var(--h1);margin-bottom:8px;}
+.footer-contacts{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:12px;}
+.footer-contact{font-size:14px;color:var(--tg);}
+.footer-copy{font-size:12px;color:var(--td);}
+
+@media(max-width:640px){
+  .edu-cert-grid{grid-template-columns:1fr;}
+  .flow-row{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+}
+
+/* ════ 관리기 오버레이 ════ */
+#cms-overlay{display:none;position:fixed;inset:0;z-index:999;background:rgba(5,8,14,.97);flex-direction:column;}
+#cms-overlay.open{display:flex;}
+.cms-header{background:#080C14;border-bottom:1px solid var(--brd);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.cms-logo{font-size:15px;font-weight:800;color:var(--h2);}
+.cms-hint{font-size:11px;color:var(--td);margin-left:12px;}
+.cms-close{background:transparent;border:1px solid var(--brd);color:var(--tg);border-radius:6px;padding:5px 14px;font-size:12px;cursor:pointer;font-weight:600;font-family:inherit;}
+.cms-close:hover{border-color:var(--h2);color:var(--tw);}
+.cms-body{display:flex;flex:1;overflow:hidden;}
+.cms-nav{width:200px;background:#080C14;border-right:1px solid var(--brd);padding:14px 0;overflow-y:auto;flex-shrink:0;}
+.cms-nav-item{padding:10px 18px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:8px;border-left:3px solid transparent;transition:all .15s;font-family:inherit;background:none;border-top:none;border-right:none;border-bottom:none;width:100%;text-align:left;color:var(--tg);font-weight:500;}
+.cms-nav-item:hover{color:var(--tw);background:#0D1520;}
+.cms-nav-item.active{color:var(--tw);background:#141C2B;border-left-color:var(--h2);font-weight:700;}
+.cms-dirty-dot{width:6px;height:6px;border-radius:50%;background:#F59E0B;flex-shrink:0;margin-left:auto;}
+.cms-main{flex:1;overflow-y:auto;padding:24px 28px;}
+.cms-sec-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:12px;}
+.cms-sec-title{font-size:17px;font-weight:800;color:var(--tw);}
+.cms-sec-desc{font-size:12px;color:var(--td);margin-top:2px;}
+.cms-btns{display:flex;gap:8px;flex-shrink:0;}
+.btn-reset{background:transparent;border:1px solid var(--brd);color:var(--tg);border-radius:6px;padding:7px 14px;font-size:12px;cursor:pointer;font-weight:600;font-family:inherit;}
+.btn-reset:hover{border-color:var(--h3);color:var(--tw);}
+.btn-save-all{background:var(--h2);border:none;color:#fff;border-radius:6px;padding:7px 18px;font-size:13px;cursor:pointer;font-weight:700;font-family:inherit;}
+.btn-save-all:hover{background:var(--h1);}
+.field-card{background:#0D1520;border:1px solid var(--brd);border-radius:10px;padding:16px 18px;margin-bottom:12px;transition:border-color .2s;}
+.field-card.dirty{border-color:var(--h2);}
+.field-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.field-label{font-size:12px;font-weight:700;color:var(--tg);letter-spacing:.04em;}
+.field-label.dirty{color:var(--h2);}
+.field-status{font-size:10px;margin-left:6px;}
+.field-status.unsaved{color:#F59E0B;}
+.field-status.saved{color:#34D399;}
+.btn-confirm{border-radius:5px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn-confirm.active{background:var(--h2);border:1px solid var(--h2);color:#fff;}
+.btn-confirm.inactive{background:transparent;border:1px solid var(--brd);color:var(--td);cursor:default;}
+.field-input{width:100%;background:#080C14;border:1px solid var(--brd);color:var(--tw);border-radius:6px;padding:9px 12px;font-size:13px;outline:none;font-family:inherit;line-height:1.65;resize:vertical;}
+.field-input:focus{border-color:var(--h3);}
+.field-current{margin-top:7px;font-size:11px;color:var(--td);}
+.field-current span{color:#4A7DB5;}
+
+/* 비밀번호 모달 */
+#pw-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(5,8,14,.95);align-items:center;justify-content:center;}
+#pw-modal.open{display:flex;}
+.pw-box{background:#0D1520;border:1px solid var(--brd);border-radius:14px;padding:36px 32px;width:340px;text-align:center;}
+.pw-title{font-size:16px;font-weight:800;color:var(--tw);margin-bottom:6px;}
+.pw-sub{font-size:12px;color:var(--td);margin-bottom:24px;}
+.pw-input{width:100%;background:#080C14;border:1px solid var(--brd);color:var(--tw);border-radius:8px;padding:11px 14px;font-size:14px;outline:none;font-family:inherit;text-align:center;letter-spacing:.1em;margin-bottom:12px;}
+.pw-input:focus{border-color:var(--h2);}
+.pw-err{font-size:12px;color:#F87171;margin-bottom:10px;min-height:16px;}
+.pw-btns{display:flex;gap:8px;}
+.pw-cancel{flex:1;background:transparent;border:1px solid var(--brd);color:var(--tg);border-radius:7px;padding:10px;font-size:13px;cursor:pointer;font-weight:600;font-family:inherit;}
+.pw-submit{flex:1;background:var(--h2);border:none;color:#fff;border-radius:7px;padding:10px;font-size:13px;cursor:pointer;font-weight:700;font-family:inherit;}
+.pw-submit:hover{background:var(--h1);}
+</style>
+</head>
+<body>
+
+<!-- 비밀번호 모달 -->
+<div id="pw-modal">
+  <div class="pw-box">
+    <div class="pw-title">🔒 관리자 인증</div>
+    <div class="pw-sub">비밀번호를 입력하세요</div>
+    <input class="pw-input" id="pw-input" type="password" placeholder="••••••••••" maxlength="30">
+    <div class="pw-err" id="pw-err"></div>
+    <div class="pw-btns">
+      <button class="pw-cancel" onclick="closePwModal()">취소</button>
+      <button class="pw-submit" onclick="checkPw()">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 관리기 오버레이 -->
+<div id="cms-overlay">
+  <div class="cms-header">
+    <div style="display:flex;align-items:center;">
+      <span class="cms-logo">📋 콘텐츠 관리기</span>
+      <span class="cms-hint">수정 후 확인 버튼을 누르면 이력서에 즉시 반영됩니다</span>
+    </div>
+    <button class="cms-close" onclick="closeCMS()">✕ 닫기</button>
+  </div>
+  <div class="cms-body">
+    <div class="cms-nav" id="cms-nav"></div>
+    <div class="cms-main" id="cms-main"></div>
+  </div>
+</div>
+
+<!-- 네비 -->
+<nav>
+  <div class="nav-name">CV & Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#hero">소개</a></li>
+    <li><a href="#career">경력</a></li>
+    <li><a href="#cases">프로젝트</a></li>
+    <li><a href="#skills">역량</a></li>
+    <li><a href="#timeline">교육</a></li>
+    <li><a href="#edu">학력</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-kw" id="r-hero_kw">Service Planning · Strategic Planner</div>
+    <h1 class="hero-title">
+      <span id="r-hero_title1">데이터로 문제를 정의하고,</span><br>
+      <span class="point" id="r-hero_title2">기획으로 장벽을 없애는 전략형 기획자</span>
+    </h1>
+    <p class="hero-sub" id="r-hero_sub">서비스 기획 · 전략 기획 · 사업 기획 · 데이터 기반 의사결정</p>
+    <div class="ic-row">
+      <div class="ic"><div class="ic-num" id="r-ic1_num">83%</div><div class="ic-lbl" id="r-ic1_lbl">도그푸딩 만족도 (10/12명)</div></div>
+      <div class="ic"><div class="ic-num" id="r-ic2_num">220+</div><div class="ic-lbl" id="r-ic2_lbl">QA 테스트케이스 단독 작성</div></div>
+      <div class="ic"><div class="ic-num" id="r-ic3_num">10개</div><div class="ic-lbl" id="r-ic3_lbl">HTS 전파트 모듈 커버</div></div>
+      <div class="ic"><div class="ic-num" id="r-ic4_num">7개</div><div class="ic-lbl" id="r-ic4_lbl">보유 자격증 (데이터·금융·어학)</div></div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-pri" onclick="scrollTo2('career')">경력 보기</button>
+      <button class="btn-pri" onclick="scrollTo2('cases')">프로젝트 보기</button>
+    </div>
+  </div>
+</section>
+
+<!-- 경력 -->
+<section id="career"><div class="container">
+  <div class="sec-kw">Experience</div>
+  <h2 class="sec-title">경력 <span>사항</span></h2>
+  <div class="career-card">
+    <div class="career-top">
+      <div class="career-co" id="r-career_co">㈜소프트위즈 (Softweeze)</div>
+      <div class="career-period" id="r-career_period">2025.03 ~ 재직중 (약 1년 4개월)</div>
+    </div>
+    <div class="career-role" id="r-career_role">서비스기획팀 주임 · 파생상품 거래 플랫폼 기획 및 고도화</div>
+    <div class="career-sub">상시 업무</div>
+    <ul class="bl" id="r-career_duties"></ul>
+    <div class="career-sub">주요 프로젝트</div>
+    <div class="pj-grid" id="r-pj-grid"></div>
+  </div>
+  <div class="prev-card"><strong>이전 경험 · </strong><span id="r-prev_exp">창의직업 기획팀 (2019.04, 1개월) — 로우데이터 제작·라벨링, 정부기관 데이터 기준으로 전면 재작성</span></div>
+</div></section>
+
+<!-- 케이스 스터디 -->
+<section id="cases"><div class="container">
+  <div class="sec-kw">Case Studies</div>
+  <h2 class="sec-title">주요 <span>프로젝트</span></h2>
+  <div id="r-cases-wrap"></div>
+</div></section>
+
+<!-- 역량 -->
+<section id="skills"><div class="container">
+  <div class="sec-kw">Competency</div>
+  <h2 class="sec-title">역량 <span>매트릭스</span></h2>
+  <div class="skill-clusters">
+    <div class="skill-cluster"><div class="sc-name">기획 역량</div><div class="sc-tags"><span class="sc-tag hi">화면설계서</span><span class="sc-tag hi">기능명세서</span><span class="sc-tag hi">Figma</span><span class="sc-tag">플로우차트 설계</span><span class="sc-tag">TC 시나리오 작성</span><span class="sc-tag">시장 조사</span><span class="sc-tag">VOC 및 로그 데이터 활용</span></div></div>
+    <div class="skill-cluster"><div class="sc-name">데이터 역량</div><div class="sc-tags"><span class="sc-tag hi">SQL</span><span class="sc-tag hi">Python</span><span class="sc-tag hi">ADsP</span><span class="sc-tag hi">GAC</span><span class="sc-tag">Oracle 11g</span><span class="sc-tag">금융데이터 분석</span></div></div>
+    <div class="skill-cluster"><div class="sc-name">도메인 역량</div><div class="sc-tags"><span class="sc-tag hi">파생상품플랫폼 기획</span><span class="sc-tag hi">파생상품</span><span class="sc-tag hi">CFD</span><span class="sc-tag">금융지표 해석</span><span class="sc-tag">환율·헷징</span><span class="sc-tag">Binary Option</span><span class="sc-tag">퀀트전략</span></div></div>
+    <div class="skill-cluster"><div class="sc-name">협업 도구</div><div class="sc-tags"><span class="sc-tag">Notion</span><span class="sc-tag">Slack</span><span class="sc-tag">GitHub</span><span class="sc-tag">Redmine</span><span class="sc-tag">Jira</span><span class="sc-tag">MS Office</span><span class="sc-tag">VBA</span></div></div>
+  </div>
+</div></section>
+
+<!-- 타임라인 -->
+<section id="timeline"><div class="container">
+  <div class="sec-kw">Education & Growth</div>
+  <h2 class="sec-title">교육 & <span>성장 타임라인</span></h2>
+  <div class="tl-wrap">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">2025.03 ~ 재직중</div><div class="tl-name">㈜소프트위즈 — 서비스기획팀 주임</div><div class="tl-detail">HTS/MTS 기획·고도화, 어드민 관리, Binary Option 상품 관리</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">2024.12 ~ 2025.03</div><div class="tl-name">핀테크 DX 서비스기획자 양성과정</div><div class="tl-detail">금융 RFP 분석, 사업기획·구축기획, 사업제안서 작성, 블록체인 교육</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">2024.05</div><div class="tl-name">국제금융시장의 이해와 달러/원 환율 동향 (한국무역협회)</div><div class="tl-detail">환율 개념·동향, 환율 리스크 및 헷징 방법</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">2023.01 ~ 2023.07 (900시간)</div><div class="tl-name">K-디지털 핀테크 금융사이언티스트 양성과정</div><div class="tl-detail">SQL·Oracle, Python 데이터분석, 머신러닝, 금융데이터 분석 / ADsP 취득 / 교육훈련 모범상</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">2015.03 ~ 2017.02</div><div class="tl-name">화인법학회 — 운영부장 (교내 최초 법학회 설립)</div><div class="tl-detail">헌법·행정법·민사소송법 스터디, 학회지 발간, 로스쿨 교수 세미나 주관</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">2014.07 ~ 2014.08</div><div class="tl-name">자원봉사 — 충남 임성중학교</div><div class="tl-detail">3주(60시간) 고등학교 국어 선행과정 멘토링</div></div>
+  </div>
+</div></section>
+
+<!-- 성격 & 강점 — 4개 -->
+<section id="episodes"><div class="container">
+  <div class="sec-kw">Character</div>
+  <h2 class="sec-title">성격 & <span>강점</span></h2>
+  <div class="ep-grid">
+    <div class="ep-card"><div class="ep-tag">#개선의지</div><div class="ep-title">문제를 발견하면 끝까지 개선한다</div><div class="ep-txt">2019년 기획팀 파트타임 중 전임자가 미검증 오픈백과 정보를 사용한 사실을 발견했습니다. 팀장과 협의 후 고용노동부 '워크넷'·교육부 '커리어넷' 데이터를 직접 수집·분류하여 전면 재작성했습니다.</div></div>
+    <div class="ep-card"><div class="ep-tag">#융통성</div><div class="ep-title">상대방 입장에서 먼저 생각한다</div><div class="ep-txt">군복무 시절 '상대방을 고려하는 융통성'의 중요성을 체득했습니다. 갈등 상황에서 상대방 입장을 먼저 이해하는 것이 신뢰 형성의 핵심임을 배웠고, 업무·협업 전반에 적용하고 있습니다.</div></div>
+    <div class="ep-card"><div class="ep-tag">#성장지향</div><div class="ep-title">열등감을 배움의 기회로 전환한다</div><div class="ep-txt">행정고시 준비 중 헌법 과목에서 어려움을 겪을 때, 최고 성적 학우의 학습법을 관찰하여 오답 지문을 정지문으로 변환하는 방식을 채택해 목표 점수를 달성했습니다.</div></div>
+    <div class="ep-card"><div class="ep-tag">#책임감</div><div class="ep-title">타협 없는 검증으로 시스템 무결성을 사수한다</div><div class="ep-txt">플랫폼 런칭 시, 실환경의 변수를 원천 차단하기 위해 심야 Live 환경 검증을 자처했습니다. 해외 지수(US30 등)의 실시간 주문 체결 로직을 점검하고, 각국의 장 마감 시점과 시세 스케줄 간의 동기화를 완벽히 교차 검증하여 시스템 무결성을 확보했습니다.</div></div>
+  </div>
+</div></section>
+
+<!-- 협업 -->
+<section id="collab"><div class="container">
+  <div class="sec-kw">Collaboration</div>
+  <h2 class="sec-title">협업 <span>경험</span></h2>
+  <div class="collab-card">
+    <div class="ckw-row"><span class="ckw">이해관계자 설득</span><span class="ckw">시각화 커뮤니케이션</span><span class="ckw">기술팀 협업</span><span class="ckw">우수상 수상</span></div>
+    <div class="collab-txt">2023년 6월, K-디지털 실무프로젝트 경연에서 전략팀 멤버로 참여했습니다. 주제 선정 단계에서 코딩팀과 갈등이 발생했고, 코딩팀의 니즈를 먼저 파악한 후 두 가지 합의점을 도출했습니다.<br><br><strong>① 시각화로 설득 —</strong> 텍스트로 전달하기 어려운 퀀트전략을 플로우차트로 도식화하여 코딩팀의 이해와 프로젝트 몰입을 이끌어냈습니다.<br><br><strong>② 협업 환경 구축 —</strong> 코딩팀이 선호하는 Notion·GitHub에 팀원 계정을 연동하여 기술적 피드백을 신속하게 반영할 수 있는 구조를 만들었습니다.</div>
+    <div class="result-row">🏆 캘러 교수 퀀트전략 7개 구현 · 우수상(2등) 수상</div>
+  </div>
+</div></section>
+
+<!-- 학력 & 자격증 -->
+<section id="edu"><div class="container">
+  <div class="sec-kw">Education & Certificates</div>
+  <h2 class="sec-title">학력 & <span>자격증</span></h2>
+  <div class="edu-cert-grid">
+    <div class="edu-card">
+      <div class="edu-row">
+        <div class="edu-sch" id="r-edu1_sch">중앙대학교 (서울)</div>
+        <div class="edu-dept" id="r-edu1_dept">정치국제학과 · 졸업</div>
+        <div class="edu-meta"><span class="edu-period" id="r-edu1_period">2011.03 ~ 2021.02</span><span class="edu-gpa" id="r-edu1_gpa">GPA 3.71 / 4.5</span></div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-sch" id="r-edu2_sch">삽교고등학교</div>
+        <div class="edu-dept" id="r-edu2_dept">인문계 · 졸업</div>
+        <div class="edu-meta"><span class="edu-period" id="r-edu2_period">2007.03 ~ 2010.02</span></div>
+      </div>
+    </div>
+    <div class="cert-card"><ul class="cert-list" id="r-certs"></ul></div>
+  </div>
+</div></section>
+
+<!-- 어학 & 수상 -->
+<section id="award"><div class="container">
+  <div class="sec-kw">Language & Award</div>
+  <h2 class="sec-title">어학 & <span>수상</span></h2>
+  <div class="award-grid">
+    <div class="award-card"><div class="award-lbl" id="r-aw1_lbl">영어 · TOEIC</div><div class="award-val" id="r-aw1_val">825점 (2024.12)</div></div>
+    <div class="award-card"><div class="award-lbl" id="r-aw2_lbl">영어 · OPic</div><div class="award-val" id="r-aw2_val">IH (2022.10)</div></div>
+    <div class="award-card"><div class="award-lbl" id="r-aw3_lbl">수상 · K-디지털 실무 경연</div><div class="award-val" id="r-aw3_val">우수상 (2023) — 퀀트전략 동적자산배분</div></div>
+    <div class="award-card"><div class="award-lbl" id="r-aw4_lbl">수상 · 교육훈련 모범상</div><div class="award-val" id="r-aw4_val">모범상 (2023) — 교육훈련 모범이수</div></div>
+  </div>
+</div></section>
+
+<!-- 푸터 -->
+<footer>
+  <div class="footer-name" id="r-name">이 연 수</div>
+  <div class="footer-contacts">
+    <span class="footer-contact">✉ <span id="r-email">net8191@naver.com</span> · yeonsoolee1214@gmail.com</span>
+    <span class="footer-contact">🔗 <span id="r-github">github.com/Yeonsoo1214</span></span>
+  </div>
+  <div class="footer-copy" id="r-footer_sub">서비스기획 · 전략기획 · 핀테크 도메인</div>
+</footer>
+
+<script>
+// ════════════════════
+// 데이터 정의
+// ════════════════════
+const SECTIONS = [
+  { id:"hero", label:"🏠 Hero (표지)", fields:[
+    {key:"hero_kw",label:"상단 키워드",type:"text"},
+    {key:"hero_title1",label:"제목 1줄",type:"text"},
+    {key:"hero_title2",label:"제목 강조 2줄 (파란색)",type:"text"},
+    {key:"hero_sub",label:"부제",type:"text"},
+    {key:"ic1_num",label:"임팩트 숫자 1",type:"text"},{key:"ic1_lbl",label:"임팩트 라벨 1",type:"text"},
+    {key:"ic2_num",label:"임팩트 숫자 2",type:"text"},{key:"ic2_lbl",label:"임팩트 라벨 2",type:"text"},
+    {key:"ic3_num",label:"임팩트 숫자 3",type:"text"},{key:"ic3_lbl",label:"임팩트 라벨 3",type:"text"},
+    {key:"ic4_num",label:"임팩트 숫자 4",type:"text"},{key:"ic4_lbl",label:"임팩트 라벨 4",type:"text"},
+  ]},
+  { id:"career", label:"💼 경력", fields:[
+    {key:"career_co",label:"회사명",type:"text"},
+    {key:"career_period",label:"재직 기간",type:"text"},
+    {key:"career_role",label:"직책 & 직무",type:"text"},
+    {key:"career_duties",label:"상시 업무 (줄바꿈으로 구분)",type:"textarea"},
+    {key:"pj1_name",label:"프로젝트 1 이름",type:"text"},{key:"pj1_desc",label:"프로젝트 1 설명",type:"text"},
+    {key:"pj2_name",label:"프로젝트 2 이름",type:"text"},{key:"pj2_desc",label:"프로젝트 2 설명",type:"text"},
+    {key:"pj3_name",label:"프로젝트 3 이름",type:"text"},{key:"pj3_desc",label:"프로젝트 3 설명",type:"text"},
+    {key:"pj4_name",label:"프로젝트 4 이름",type:"text"},{key:"pj4_desc",label:"프로젝트 4 설명",type:"text"},
+    {key:"pj5_name",label:"프로젝트 5 이름",type:"text"},{key:"pj5_desc",label:"프로젝트 5 설명",type:"text"},
+    {key:"pj6_name",label:"프로젝트 6 이름",type:"text"},{key:"pj6_desc",label:"프로젝트 6 설명",type:"text"},
+    {key:"prev_exp",label:"이전 경험",type:"textarea"},
+  ]},
+  { id:"cases", label:"📋 케이스 스터디", fields:[
+    {key:"c1_title",label:"Case 01 제목",type:"text"},{key:"c1_tag",label:"Case 01 태그",type:"text"},
+    {key:"c1_bg",label:"Case 01 배경",type:"text"},{key:"c1_prob",label:"Case 01 문제",type:"text"},
+    {key:"c1_act",label:"Case 01 액션",type:"text"},{key:"c1_res",label:"Case 01 성과",type:"text"},
+    {key:"c1_detail",label:"Case 01 상세 (줄바꿈 구분)",type:"textarea"},{key:"c1_badge",label:"Case 01 성과 배지",type:"text"},
+    {key:"c2_title",label:"Case 02 제목",type:"text"},{key:"c2_tag",label:"Case 02 태그",type:"text"},
+    {key:"c2_bg",label:"Case 02 배경",type:"text"},{key:"c2_prob",label:"Case 02 문제",type:"text"},
+    {key:"c2_act",label:"Case 02 액션",type:"text"},{key:"c2_res",label:"Case 02 성과",type:"text"},
+    {key:"c2_detail",label:"Case 02 상세 (줄바꿈 구분)",type:"textarea"},{key:"c2_badge",label:"Case 02 성과 배지",type:"text"},
+    {key:"c3_title",label:"Case 03 제목",type:"text"},{key:"c3_tag",label:"Case 03 태그",type:"text"},
+    {key:"c3_bg",label:"Case 03 배경",type:"text"},{key:"c3_prob",label:"Case 03 문제",type:"text"},
+    {key:"c3_act",label:"Case 03 액션",type:"text"},{key:"c3_res",label:"Case 03 성과",type:"text"},
+    {key:"c3_detail",label:"Case 03 상세 (줄바꿈 구분)",type:"textarea"},{key:"c3_badge",label:"Case 03 성과 배지",type:"text"},
+    {key:"c4_title",label:"Case 04 제목",type:"text"},{key:"c4_tag",label:"Case 04 태그",type:"text"},
+    {key:"c4_bg",label:"Case 04 배경",type:"text"},{key:"c4_prob",label:"Case 04 문제",type:"text"},
+    {key:"c4_act",label:"Case 04 액션",type:"text"},{key:"c4_res",label:"Case 04 성과",type:"text"},
+    {key:"c4_detail",label:"Case 04 상세 (줄바꿈 구분)",type:"textarea"},{key:"c4_badge",label:"Case 04 성과 배지",type:"text"},
+    {key:"c5_title",label:"Case 05 제목",type:"text"},{key:"c5_tag",label:"Case 05 태그",type:"text"},
+    {key:"c5_bg",label:"Case 05 배경",type:"text"},{key:"c5_prob",label:"Case 05 문제",type:"text"},
+    {key:"c5_act",label:"Case 05 액션",type:"text"},{key:"c5_res",label:"Case 05 성과",type:"text"},
+    {key:"c5_detail",label:"Case 05 상세 (줄바꿈 구분)",type:"textarea"},{key:"c5_badge",label:"Case 05 성과 배지",type:"text"},
+    {key:"c6_title",label:"Case 06 제목",type:"text"},{key:"c6_tag",label:"Case 06 태그",type:"text"},
+    {key:"c6_bg",label:"Case 06 배경",type:"text"},{key:"c6_prob",label:"Case 06 문제",type:"text"},
+    {key:"c6_act",label:"Case 06 액션",type:"text"},{key:"c6_res",label:"Case 06 성과",type:"text"},
+    {key:"c6_detail",label:"Case 06 상세 (줄바꿈 구분)",type:"textarea"},{key:"c6_badge",label:"Case 06 성과 배지",type:"text"},
+  ]},
+  { id:"edu", label:"🎓 학력 & 자격증", fields:[
+    {key:"edu1_sch",label:"학교 1",type:"text"},{key:"edu1_dept",label:"학과 1",type:"text"},
+    {key:"edu1_period",label:"기간 1",type:"text"},{key:"edu1_gpa",label:"학점 1",type:"text"},
+    {key:"edu2_sch",label:"학교 2",type:"text"},{key:"edu2_dept",label:"계열 2",type:"text"},
+    {key:"edu2_period",label:"기간 2",type:"text"},
+    {key:"certs",label:"자격증 (이름|날짜 형식, 줄바꿈 구분)",type:"textarea"},
+  ]},
+  { id:"award", label:"🏆 어학 & 수상", fields:[
+    {key:"aw1_lbl",label:"항목 1 라벨",type:"text"},{key:"aw1_val",label:"항목 1 내용",type:"text"},
+    {key:"aw2_lbl",label:"항목 2 라벨",type:"text"},{key:"aw2_val",label:"항목 2 내용",type:"text"},
+    {key:"aw3_lbl",label:"항목 3 라벨",type:"text"},{key:"aw3_val",label:"항목 3 내용",type:"text"},
+    {key:"aw4_lbl",label:"항목 4 라벨",type:"text"},{key:"aw4_val",label:"항목 4 내용",type:"text"},
+  ]},
+  { id:"contact", label:"📬 연락처", fields:[
+    {key:"name",label:"이름",type:"text"},
+    {key:"phone",label:"전화번호",type:"text"},
+    {key:"email",label:"이메일",type:"text"},
+    {key:"github",label:"GitHub",type:"text"},
+    {key:"footer_sub",label:"푸터 부제",type:"text"},
+  ]},
+];
+
+const DEFAULTS = {
+  hero_kw:"Service Planning · Strategic Planner",
+  hero_title1:"데이터로 문제를 정의하고,",
+  hero_title2:"기획으로 장벽을 없애는 전략형 기획자",
+  hero_sub:"서비스 기획 · 전략 기획 · 사업 기획 · 데이터 기반 의사결정",
+  ic1_num:"83%", ic1_lbl:"도그푸딩 만족도 (10/12명)",
+  ic2_num:"220+", ic2_lbl:"QA 테스트케이스 단독 작성",
+  ic3_num:"10개", ic3_lbl:"HTS 전파트 모듈 커버",
+  ic4_num:"7개", ic4_lbl:"보유 자격증 (데이터·금융·어학)",
+  career_co:"㈜소프트위즈",
+  career_period:"2025.03 ~ 재직중 (약 1년 3개월)",
+  career_role:"서비스기획팀 주임 · 파생상품 거래 플랫폼 기획 및 고도화",
+  career_duties:"월별 옵션상품 시세스케줄, 배당률, vol buffer 값 기획·관리\nHTS 프론트엔드·어드민 세부 기획 및 화면설계서(Figma) 작성·유지보수\n프로젝트 일감 검수·관리 및 경쟁사·시장조사 수행\nHTS/MTS 기획서 작성 및 수정, Binary Option 상품 관리",
+  pj1_name:"충전 로직 UX 일원화",
+  pj1_desc:"파편화된 충전 플로우를 수동충전 방식으로 일원화 및 3분할 팝업 도입 → 사내 테스트 83% 만족도 달성 및 전환율 개선",
+  pj2_name:"2SV 보안 플로우 구축",
+  pj2_desc:"HTS 내 2단계 인증 신규 도입 및 프로세스 단절(CP 미로그인) 예외 케이스 자체 해결 → End-to-End 보안 완결성 확보",
+  pj3_name:"어뷰징 계좌 통제 시스템 구축",
+  pj3_desc:"글로벌 설정의 한계를 넘어 계좌 단위의 주문 지연/거절 탭 신규 기획 → 비정상 거래(봇)에 대한 리스크 방어 체계 수립",
+  pj4_name:"토너먼트 참가 정책 전면 재설계",
+  pj4_desc:"KYC, 계좌개설, 참가비 등 복합 조건을 단일 플로우로 통합 → 직관적인 Rebuy UI 제공으로 사용자 경험 극대화 및 운영 혼선 감소",
+  pj5_name:"계좌개설 플로우 채널 통합 설계",
+  pj5_desc:"HTS·MTS·WTS 환경별 분기 처리 및 CRM 연계 계좌개설 유도 플로우 통합 설계 → 계좌 미보유 유저의 이탈 구간 차단",
+  pj6_name:"비거래 자금 흐름 파악을 위한 필터 신설",
+  pj6_desc:"고객 입출금, 파트너 진입 보너스, 내부이체 등 파편화된 비거래 내역을 단일 그룹 필터로 설계 → 데이터의 가시성을 확보하고 운영팀의 조회 리소스 최소화",
+  prev_exp:"창의직업 기획팀 (2019.04, 1개월) — 데이터 라벨링 / 정부기관 데이터 기준으로 메타 데이터 전면 재작성",
+  c1_title:"충전 로직 UX 일원화", c1_tag:"HTS/MTS · UX기획",
+  c1_bg:"프리뷰·데모 충전 로직이 실거래와 불일치", c1_prob:"신규 사용자 실거래 전환 시 이탈 발생",
+  c1_act:"통화별 수동충전 일원화, 팝업 3분할 재설계", c1_res:"기획팀 내부 피드백 83% 긍정, 온보딩 개선",
+  c1_detail:"자동충전 로직 제거 → 통화별 예수금 수동충전 방식으로 표준화하여 사용자 혼란 제거\n충전 팝업을 충전/로그인/가입 3분할로 재설계하여, 비로그인 유저의 회원가입 전환율 제고\n화면설계서 As-is vs To-be 비교표 및 로직 재설계로 개발자 커뮤니케이션 비용 최소화\n동일 로직을 MTS에도 확장 적용하여 크로스 플랫폼 간 사용자 경험 통합 기획 진행",
+  c1_badge:"📌 단독 기획 · 기획팀 내부 10/12명 긍정 피드백",
+
+  c2_title:"2SV 보안 플로우 구축", c2_tag:"플랫폼기획 · 보안UX",
+  c2_bg:"플랫폼 내 계정 보안 강화를 위한 2SV 부재", c2_prob:"미로그인 상태에서 2SV 해제 시 프로세스 단절 발생",
+  c2_act:"2SV 신규 도입 및 이메일 인증 연계 플로우 재설계", c2_res:"End-to-End 보안 완결, 이탈 원천 차단",
+  c2_detail:"플랫폼 최초 2단계 인증(2SV) PIN 번호 팝업 및 마스킹·유효성 검사 로직 신규 설계\n기존 구현의 프로세스 단절 이슈를 선제적으로 발견, '로그인 → 이메일 인증 → 복귀'로 이어지는 순차 플로우 자체 재설계\nValidation Fail, 팝업 유지 기준 등 엣지 케이스(Edge Case) 전수 정의로 완벽한 보안 경험 제공",
+  c2_badge:"📌 단독 기획 및 예외 처리 완결",
+
+  c3_title:"어뷰징 계좌 통제 시스템 구축", c3_tag:"Admin기획 · 리스크관리",
+  c3_bg:"봇 사용 등 비정상 거래 계좌에 대한 통제 수단 부재", c3_prob:"종목 단위 전역 설정만 가능하여 핀셋형 대응 불가",
+  c3_act:"계좌 단위 주문타입별 지연/거절 탭 신규 기획", c3_res:"리스크 방어, 기존 로직 재활용 → 개발 공수 감소",
+  c3_detail:"기존 전역 설정의 한계를 분석하고, 계좌 단위 12개 주문타입별 통제가 가능한 '지연/거부설정' 탭 신규 설계\n계좌별 입력값 우선 조회 후 전역 설정값을 적용하는 '2단계 우선순위 로직'으로 원장서버 개발 공수 최소화\n지연 처리 후 시세 재조회 → 가격 차이 초과 시 주문 거절로 이어지는 백엔드 주문 프로세스 명세화",
+  c3_badge:"📌 단독 기획 · 기획 완료 후 개발 진행 중",
+
+  c4_title:"토너먼트 참가 정책 전면 재설계", c4_tag:"플랫폼기획 · 정책수립",
+  c4_bg:"토너먼트 첫 참가 및 재참가(Rebuy) 진입 조건 미정의", c4_prob:"불완전한 사용자 경험 및 운영팀 CS 혼선 야기",
+  c4_act:"KYC·계좌·참가비 복합 조건을 단일 플로우 통합", c4_res:"운영 혼선 제로화, 직관적 UI 제공",
+  c4_detail:"실거래/데모 최상위 분기 아래 첫 참가(5단계) 및 재참가(3단계)의 예외 케이스를 커버하는 통합 플로우차트 직접 작성\nKYC 미수행, 참가비 유무 등 복합 조건을 단일 파이프라인으로 연결하여 개발/운영 공통 기준 문서 확립\n재참가 한도 잔여 여부와 Rebuy 버튼 활성화 정책을 분리 설계하여 직관적인 사용자 경험(UX) 체계 수립",
+  c4_badge:"📌 단독 기획 · 검수 완료",
+
+  c5_title:"비거래 자금 흐름 파악을 위한 필터 신설", c5_tag:"Admin기획 · 운영개선",
+  c5_bg:"입출금·보너스 등 비거래 내역 조회 시 개별 선택 비효율", c5_prob:"파편화된 자금 흐름 데이터로 인한 운영 리소스 낭비",
+  c5_act:"8개 비거래 항목 단일 그룹 필터로 통합 재정의", c5_res:"복합 데이터 가시성 확보, 수작업 제거",
+  c5_detail:"초기 2개 항목 기획 중, 실무 수요를 파악하여 파트너 커미션 및 내부이체를 포함한 8개 항목으로 요건 자발적 확장\n'비거래 전체(N)'로 공통코드를 재정의하고 서버 TR 수정을 이끌어내어 운영팀의 반복 조회 개선\n단순 UI 개선을 넘어, 백오피스 운영의 거시적 효율성과 매매손익 외 자금 흐름의 추적 용이성 선제적 확보",
+  c5_badge:"📌 단독 기획 · 배포 완료",
+
+  c6_title:"계좌개설 플로우 채널 통합 설계", c6_tag:"HTS/MTS/WTS · 온보딩UX",
+  c6_bg:"계좌 미보유 사용자가 플랫폼 진입 시 안내 없이 막힘", c6_prob:"신규 유저 온보딩 단절 및 심각한 이탈 리스크 존재",
+  c6_act:"3개 플랫폼 환경별 분기 및 CRM 연계 유도 설계", c6_res:"이탈 구간 차단, 전환 경로 명시화",
+  c6_detail:"HTS(창 닫힘), MTS(백그라운드 전환), WTS(웹 이동) 등 플랫폼별 동작 차이를 고려한 맞춤형 계좌개설 유도 플로우 설계\n서버 Connecting 로딩바 진행 시점 노출, 이탈 후 재진입 시 계좌 유무 재확인 루프 등 예외 케이스 방어 로직 구축\nUI 문구를 다국어 용어 등록 일감과 연계하여 글로벌 서비스 확장 기반을 마련하고, 3개 플랫폼 적용 완료",
+  c6_badge:"📌 단독 기획 · 2025.06~07 수행 및 3개 플랫폼 전건 완료",
+  edu1_sch:"중앙대학교 (서울)", edu1_dept:"정치국제학과 · 졸업", edu1_period:"2011.03 ~ 2021.02", edu1_gpa:"GPA 3.71 / 4.5",
+  edu2_sch:"삽교고등학교", edu2_dept:"인문계 · 졸업", edu2_period:"2007.03 ~ 2010.02",
+  certs:"정보처리기능사|2004. 10\n컴퓨터활용능력 2급|2004. 12\n워드프로세서 1급|2004. 12\n데이터분석준전문가(ADsP)|2023. 09\n펀드투자권유대행인|2024. 04\nGAC(Google Analytics Cert.)|2025. 12",
+  aw1_lbl:"영어 · TOEIC", aw1_val:"825점 (2024.12)",
+  aw2_lbl:"영어 · OPic", aw2_val:"IH (2022.10)",
+  aw3_lbl:"수상 · K-디지털 실무 경연", aw3_val:"우수상 (2023) — 퀀트전략 동적자산배분",
+  aw4_lbl:"수상 · 교육훈련 모범상", aw4_val:"모범상 (2023) — 교육훈련 모범이수",
+  name:"이 연 수", phone:"010-8909-8191", email:"net8191@naver.com",
+  github:"github.com/Yeonsoo1214",   footer_sub:"서비스 기획 · 전략 기획 · 데이터 기반 의사결정",
+};
+
+let DATA = {...DEFAULTS};
+let DRAFT = {...DEFAULTS};
+let SAVED = {};
+let activeSec = "hero";
+
+// ── 이력서 반영 ──
+function applyToResume(key, val) {
+  const el = document.getElementById("r-"+key);
+  if (el) {
+    // ic 라벨은 줄바꿈 지원
+    if (key.match(/^ic\d_lbl$/)) {
+      el.innerHTML = escH(val).replace(/\n/g, "<br>");
+    } else {
+      el.textContent = val;
+    }
+    return;
+  }
+  if (key === "career_duties") {
+    const ul = document.getElementById("r-career_duties");
+    if (ul) ul.innerHTML = val.split("\n").filter(l=>l.trim()).map(l=>`<li>${escH(l)}</li>`).join("");
+  }
+  if (key === "certs") renderCerts(val);
+}
+
+function escH(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function renderCerts(val) {
+  const ul = document.getElementById("r-certs");
+  if (!ul) return;
+  const lines = val.split("\n").filter(l => l.trim());
+  ul.innerHTML = lines.map(l => {
+    const idx = l.indexOf("|");
+    const name = idx >= 0 ? l.slice(0, idx).trim() : l.trim();
+    const date = idx >= 0 ? l.slice(idx + 1).trim() : "";
+    return `<li class="cert-item">
+      <div class="cert-bar"></div>
+      <div class="cert-name">${escH(name)}</div>
+      <div class="cert-date">${escH(date)}</div>
+    </li>`;
+  }).join("");
+}
+
+function rebuildPjGrid() {
+  const grid = document.getElementById("r-pj-grid");
+  if (!grid) return;
+  const pjs = ["pj1","pj2","pj3","pj4","pj5","pj6"];
+  grid.innerHTML = pjs.map(p =>
+    `<div class="pj"><div class="pj-name">${escH(DATA[p+"_name"])}</div><div class="pj-desc">${escH(DATA[p+"_desc"])}</div></div>`
+  ).join("");
+}
+
+function rebuildCases() {
+  const wrap = document.getElementById("r-cases-wrap");
+  if (!wrap) return;
+  const cases = ["c1","c2","c3","c4","c5","c6"];
+  const nums = ["CASE 01","CASE 02","CASE 03","CASE 04","CASE 05","CASE 06"];
+  wrap.innerHTML = cases.map((c,i) => {
+    const detail = DATA[c+"_detail"].split("\n").filter(l=>l.trim()).map(l=>`<li>${escH(l)}</li>`).join("");
+    return `
+    <div class="case-card">
+      <div class="case-top">
+        <span class="case-num">${nums[i]}</span>
+        <span class="case-title">${escH(DATA[c+"_title"])}</span>
+        <span class="case-tag">${escH(DATA[c+"_tag"])}</span>
+      </div>
+      <div class="flow-row">
+        <div><div class="flow-lbl">배경</div><div class="flow-box">${escH(DATA[c+"_bg"])}</div></div>
+        <div><div class="flow-lbl">문제</div><div class="flow-box">${escH(DATA[c+"_prob"])}</div></div>
+        <div><div class="flow-lbl">액션</div><div class="flow-box">${escH(DATA[c+"_act"])}</div></div>
+        <div><div class="flow-lbl">성과</div><div class="flow-box res">${escH(DATA[c+"_res"])}</div></div>
+      </div>
+      <hr class="case-divider">
+      <ul class="case-bl">${detail}</ul>
+      <div class="res-badge">${escH(DATA[c+"_badge"])}</div>
+    </div>`;
+  }).join("");
+}
+
+function applyAll() {
+  Object.keys(DATA).forEach(k => {
+    if (k === "certs") { renderCerts(DATA[k]); return; }
+    if (k === "career_duties") {
+      const ul = document.getElementById("r-career_duties");
+      if (ul) ul.innerHTML = DATA[k].split("\n").filter(l=>l.trim()).map(l=>`<li>${escH(l)}</li>`).join("");
+      return;
+    }
+    applyToResume(k, DATA[k]);
+  });
+  rebuildPjGrid();
+  rebuildCases();
+}
+
+// ── CMS UI ──
+function renderNav() {
+  const nav = document.getElementById("cms-nav");
+  nav.innerHTML = SECTIONS.map(s => {
+    const dirty = s.fields.some(f => DRAFT[f.key] !== DATA[f.key]);
+    return `<button class="cms-nav-item${s.id===activeSec?" active":""}" onclick="switchSec('${s.id}')">${s.label}${dirty?'<span class="cms-dirty-dot"></span>':''}</button>`;
+  }).join("");
+}
+
+function renderMain() {
+  const sec = SECTIONS.find(s=>s.id===activeSec);
+  const main = document.getElementById("cms-main");
+  const fields = sec.fields.map(f => {
+    const dirty = DRAFT[f.key] !== DATA[f.key];
+    const sv = SAVED[f.key] && !dirty;
+    const rows = Math.max(3, (DRAFT[f.key]||"").split("\n").length + 1);
+    const safeVal = (DRAFT[f.key]||"").replace(/"/g,"&quot;");
+    const cur = (DATA[f.key]||"");
+    const curPreview = cur.length > 80 ? cur.slice(0,80)+"…" : cur;
+    return `
+    <div class="field-card${dirty?" dirty":""}" id="fc-${f.key}">
+      <div class="field-top">
+        <label class="field-label${dirty?" dirty":""}">${f.label}<span class="field-status${dirty?" unsaved":sv?" saved":""}">${dirty?"● 미저장":sv?"✓ 저장됨":""}</span></label>
+        <button class="btn-confirm ${dirty?"active":"inactive"}" id="bc-${f.key}" onclick="confirmField('${f.key}')"${dirty?"":" disabled"}>확인</button>
+      </div>
+      ${f.type==="textarea"
+        ? `<textarea class="field-input" id="fi-${f.key}" rows="${rows}" oninput="onInput('${f.key}',this.value)">${escH(DRAFT[f.key]||"")}</textarea>`
+        : `<input class="field-input" id="fi-${f.key}" type="text" value="${safeVal}" oninput="onInput('${f.key}',this.value)" onkeydown="if(event.key==='Enter')confirmField('${f.key}')">`
+      }
+      <div class="field-current">현재 적용값: <span>${escH(curPreview)}</span></div>
+    </div>`;
+  }).join("");
+
+  main.innerHTML = `
+    <div class="cms-sec-header">
+      <div><div class="cms-sec-title">${sec.label}</div><div class="cms-sec-desc">수정 후 확인을 눌러 이력서에 즉시 반영하세요</div></div>
+      <div class="cms-btns">
+        <button class="btn-reset" onclick="resetSec()">초기화</button>
+        <button class="btn-save-all" id="btn-save-all" onclick="saveAll()">전체 저장</button>
+      </div>
+    </div>
+    ${fields}`;
+}
+
+function onInput(key, val) {
+  DRAFT[key] = val;
+  SAVED[key] = false;
+  const fc = document.getElementById("fc-"+key);
+  const bc = document.getElementById("bc-"+key);
+  if (!fc||!bc) return;
+  const dirty = val !== DATA[key];
+  fc.classList.toggle("dirty", dirty);
+  fc.querySelector(".field-label").classList.toggle("dirty", dirty);
+  bc.className = "btn-confirm "+(dirty?"active":"inactive");
+  bc.disabled = !dirty;
+  const st = fc.querySelector(".field-status");
+  st.className = "field-status "+(dirty?"unsaved":"");
+  st.textContent = dirty?"● 미저장":"";
+  renderNav();
+}
+
+function confirmField(key) {
+  DATA[key] = DRAFT[key];
+  SAVED[key] = true;
+  applyToResume(key, DATA[key]);
+  const isPj = /^pj\d/.test(key);
+  const isCase = /^c\d/.test(key);
+  if (isPj) rebuildPjGrid();
+  if (isCase) rebuildCases();
+  const fc = document.getElementById("fc-"+key);
+  const bc = document.getElementById("bc-"+key);
+  if (!fc||!bc) return;
+  fc.classList.remove("dirty");
+  fc.querySelector(".field-label").classList.remove("dirty");
+  bc.className = "btn-confirm inactive"; bc.disabled = true;
+  const st = fc.querySelector(".field-status");
+  st.className = "field-status saved"; st.textContent = "✓ 저장됨";
+  const cur = fc.querySelector(".field-current span");
+  if (cur) { const v=DATA[key]; cur.textContent = v.length>80?v.slice(0,80)+"…":v; }
+  renderNav();
+}
+
+function saveAll() {
+  const sec = SECTIONS.find(s=>s.id===activeSec);
+  sec.fields.forEach(f => { DATA[f.key]=DRAFT[f.key]; SAVED[f.key]=true; applyToResume(f.key,DATA[f.key]); });
+  rebuildPjGrid(); rebuildCases();
+  const btn = document.getElementById("btn-save-all");
+  if(btn){ btn.textContent="✓ 저장됨"; btn.style.background="#34D399"; setTimeout(()=>{ btn.textContent="전체 저장"; btn.style.background=""; },1800); }
+  renderMain(); renderNav();
+}
+
+function resetSec() {
+  const sec = SECTIONS.find(s=>s.id===activeSec);
+  sec.fields.forEach(f => { DRAFT[f.key]=DEFAULTS[f.key]; });
+  renderMain();
+}
+
+function switchSec(id) { activeSec=id; renderMain(); renderNav(); }
+
+// ── 비밀번호 ──
+const PW = "dldustn1214";
+function openPwModal() {
+  document.getElementById("pw-modal").classList.add("open");
+  document.getElementById("pw-input").value="";
+  document.getElementById("pw-err").textContent="";
+  setTimeout(()=>document.getElementById("pw-input").focus(),100);
+}
+function closePwModal() { document.getElementById("pw-modal").classList.remove("open"); }
+function checkPw() {
+  const val = document.getElementById("pw-input").value;
+  if(val===PW){ closePwModal(); openCMS(); }
+  else{ document.getElementById("pw-err").textContent="비밀번호가 올바르지 않습니다."; document.getElementById("pw-input").value=""; document.getElementById("pw-input").focus(); }
+}
+document.getElementById("pw-input").addEventListener("keydown",e=>{ if(e.key==="Enter") checkPw(); });
+
+function openCMS() { renderNav(); renderMain(); document.getElementById("cms-overlay").classList.add("open"); document.body.style.overflow="hidden"; }
+function closeCMS() { document.getElementById("cms-overlay").classList.remove("open"); document.body.style.overflow=""; }
+
+// ── 단축키 Ctrl+Shift+F12 ──
+document.addEventListener("keydown", e=>{
+  if(e.ctrlKey && e.shiftKey && e.key==="F12"){ e.preventDefault(); openPwModal(); }
+});
+
+function scrollTo2(id){ document.getElementById(id).scrollIntoView({behavior:"smooth"}); }
+
+  DEFAULTS.ic1_num = "1년 3개월";
+  DEFAULTS.ic1_lbl = "파생상품거래플랫폼 재직 중";
+  DEFAULTS.ic2_num = "풀스택 경험";
+  DEFAULTS.ic2_lbl = "프론트엔드, 백엔드를\n아우르는 기획 경험";
+  DEFAULTS.ic3_num = "6개";
+  DEFAULTS.ic3_lbl = "보유 자격";
+  DEFAULTS.ic4_num = "71건";
+  DEFAULTS.ic4_lbl = "입사 후 처리한 일감";
+  DATA.career_co = "㈜소프트위즈";
+  DATA.career_period = "2025.03 ~ 재직중 (약 1년 3개월)";
+  DATA.pj1_name = "충전 로직 UX 일원화";
+  DATA.pj1_desc = "파편화된 충전 플로우를 수동충전 방식으로 일원화 및 3분할 팝업 도입 → 사내 테스트 83% 만족도 달성 및 전환율 개선";
+  DATA.pj2_name = "2SV 보안 플로우 구축";
+  DATA.pj2_desc = "HTS 내 2단계 인증 신규 도입 및 프로세스 단절(CP 미로그인) 예외 케이스 자체 해결 → End-to-End 보안 완결성 확보";
+  DATA.pj3_name = "어뷰징 계좌 통제 시스템 구축";
+  DATA.pj3_desc = "글로벌 설정의 한계를 넘어 계좌 단위의 주문 지연/거절 탭 신규 기획 → 비정상 거래(봇)에 대한 리스크 방어 체계 수립";
+  DATA.pj4_name = "토너먼트 참가 정책 전면 재설계";
+  DATA.pj4_desc = "KYC, 계좌개설, 참가비 등 복합 조건을 단일 플로우로 통합 → 직관적인 Rebuy UI 제공으로 사용자 경험 극대화 및 운영 혼선 감소";
+  DATA.pj5_name = "계좌개설 플로우 채널 통합 설계";
+  DATA.pj5_desc = "HTS·MTS·WTS 환경별 분기 처리 및 CRM 연계 계좌개설 유도 플로우 통합 설계 → 계좌 미보유 유저의 이탈 구간 차단";
+  DATA.pj6_name = "비거래 자금 흐름 파악을 위한 필터 신설";
+  DATA.pj6_desc = "고객 입출금, 파트너 진입 보너스, 내부이체 등 파편화된 비거래 내역을 단일 그룹 필터로 설계 → 데이터의 가시성을 확보하고 운영팀의 조회 리소스 최소화";
+  DRAFT.career_co = DATA.career_co;
+  DRAFT.career_period = DATA.career_period;
+  DRAFT.pj1_name = DATA.pj1_name; DRAFT.pj1_desc = DATA.pj1_desc;
+  DRAFT.pj2_name = DATA.pj2_name; DRAFT.pj2_desc = DATA.pj2_desc;
+  DRAFT.pj3_name = DATA.pj3_name; DRAFT.pj3_desc = DATA.pj3_desc;
+  DRAFT.pj4_name = DATA.pj4_name; DRAFT.pj4_desc = DATA.pj4_desc;
+  DRAFT.pj5_name = DATA.pj5_name; DRAFT.pj5_desc = DATA.pj5_desc;
+  DRAFT.pj6_name = DATA.pj6_name; DRAFT.pj6_desc = DATA.pj6_desc;
+  DATA.ic3_num = DEFAULTS.ic3_num; DATA.ic3_lbl = DEFAULTS.ic3_lbl;
+  DATA.ic4_num = DEFAULTS.ic4_num; DATA.ic4_lbl = DEFAULTS.ic4_lbl;
+  DATA.ic1_num = "1년 3개월"; DATA.ic1_lbl = "파생상품거래플랫폼 재직 중";
+  DATA.ic2_num = "풀스택 경험"; DATA.ic2_lbl = "프론트엔드, 백엔드를\n아우르는 기획 경험";
+  DATA.prev_exp = "창의직업 기획팀 (2019.04, 1개월) — 데이터 라벨링 / 정부기관 데이터 기준으로 메타 데이터 전면 재작성";
+  DRAFT.prev_exp = DATA.prev_exp;
+  DRAFT.ic1_num = "1년 3개월"; DRAFT.ic1_lbl = "파생상품거래플랫폼 재직 중";
+  DRAFT.ic2_num = "120건"; DRAFT.ic2_lbl = "테스트케이스\n시나리오 단독 작성";
+
+  DRAFT.ic3_num = DEFAULTS.ic3_num; DRAFT.ic3_lbl = DEFAULTS.ic3_lbl;
+  DRAFT.ic4_num = DEFAULTS.ic4_num; DRAFT.ic4_lbl = DEFAULTS.ic4_lbl;
+  DATA.aw4_lbl = "수상 · 교육훈련 모범상"; DATA.aw4_val = "모범상 (2023) — 교육훈련 모범이수";
+  DATA.footer_sub = "서비스 기획 · 전략 기획 · 데이터 기반 의사결정";
+  DRAFT.footer_sub = DATA.footer_sub;
+
+  // case 데이터 동기화
+  ["c1","c2","c3","c4","c5","c6"].forEach(c => {
+    ["title","tag","bg","prob","act","res","detail","badge"].forEach(f => {
+      DATA[c+"_"+f] = DEFAULTS[c+"_"+f];
+      DRAFT[c+"_"+f] = DEFAULTS[c+"_"+f];
+    });
+  });
+
+  // ── 초기 렌더 ──
+applyAll();
+</script>
+</body>
+</html>
