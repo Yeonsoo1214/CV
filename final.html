@@ -485,8 +485,8 @@ const DEFAULTS = {
   ic3_num:"10개", ic3_lbl:"HTS 전파트 모듈 커버",
   ic4_num:"7개", ic4_lbl:"보유 자격증 (데이터·금융·어학)",
   career_co:"㈜소프트위즈",
-  career_period:"2025.03 ~ 재직중 (약 1년 3개월)",
-  career_role:"서비스기획팀 주임 · 파생상품 거래 플랫폼 기획 및 고도화",
+  career_period:"2025.03 ~ 재직중 (약 1년 4개월)",
+  career_role:"서비스 기획팀 · 파생상품 거래 플랫폼 기획 및 고도화",
   career_duties:"월별 옵션상품 시세스케줄, 배당률, vol buffer 값 기획·관리\nHTS 프론트엔드·어드민 세부 기획 및 화면설계서(Figma) 작성·유지보수\n프로젝트 일감 검수·관리 및 경쟁사·시장조사 수행\nHTS/MTS 기획서 작성 및 수정, Binary Option 상품 관리",
   pj1_name:"충전 로직 UX 일원화",
   pj1_desc:"파편화된 충전 플로우를 수동충전 방식으로 일원화 및 3분할 팝업 도입 → 사내 테스트 83% 만족도 달성 및 전환율 개선",
@@ -764,7 +764,7 @@ document.addEventListener("keydown", e=>{
 
 function scrollTo2(id){ document.getElementById(id).scrollIntoView({behavior:"smooth"}); }
 
-  DEFAULTS.ic1_num = "1년 3개월";
+  DEFAULTS.ic1_num = "1년 4개월";
   DEFAULTS.ic1_lbl = "파생상품거래플랫폼 재직 중";
   DEFAULTS.ic2_num = "풀스택 경험";
   DEFAULTS.ic2_lbl = "프론트엔드, 백엔드를\n아우르는 기획 경험";
@@ -772,8 +772,12 @@ function scrollTo2(id){ document.getElementById(id).scrollIntoView({behavior:"sm
   DEFAULTS.ic3_lbl = "보유 자격";
   DEFAULTS.ic4_num = "71건";
   DEFAULTS.ic4_lbl = "입사 후 처리한 일감";
-  DATA.career_co = "㈜소프트위즈";
-  DATA.career_period = "2025.03 ~ 재직중 (약 1년 3개월)";
+  DATA.ic1_num = "1년 4개월"; DATA.ic1_lbl = "파생상품거래플랫폼 재직 중";
+  DRAFT.ic1_num = DATA.ic1_num; DRAFT.ic1_lbl = DATA.ic1_lbl;
+  DATA.career_period = "2025.03 ~ 재직중 (약 1년 4개월)";
+  DATA.career_role = "서비스 기획팀 · 파생상품 거래 플랫폼 기획 및 고도화";
+  DRAFT.career_period = DATA.career_period;
+  DRAFT.career_role = DATA.career_role;
   DATA.pj1_name = "충전 로직 UX 일원화";
   DATA.pj1_desc = "파편화된 충전 플로우를 수동충전 방식으로 일원화 및 3분할 팝업 도입 → 사내 테스트 83% 만족도 달성 및 전환율 개선";
   DATA.pj2_name = "2SV 보안 플로우 구축";
